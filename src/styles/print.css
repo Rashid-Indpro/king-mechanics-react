@@ -1,0 +1,551 @@
+/* Print-specific styles for King Mechanics Bill Maker */
+
+@media print {
+  /* Page setup */
+  @page {
+    size: A4;
+    margin: 10mm;
+    padding: 0;
+  }
+
+  /* Global print styles */
+  * {
+    box-shadow: none !important;
+    text-shadow: none !important;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+
+  body {
+    font-family: 'Arial', sans-serif !important;
+    font-size: 14px !important;
+    line-height: 1.4 !important;
+    color: #000 !important;
+    background: white !important;
+  }
+
+  /* Hide elements that shouldn't be printed */
+  .no-print,
+  .action-buttons-section,
+  .action-buttons,
+  .mobile-action-bar,
+  .status-bar,
+  .error-summary,
+  .keyboard-shortcuts,
+  .notification,
+  .loading-overlay,
+  .quick-services,
+  .quick-discount-buttons,
+  .dropdown-menu,
+  .modal-overlay,
+  .mobile-only,
+  button,
+  input[type="button"],
+  input[type="submit"],
+  input[type="reset"],
+  .add-service-btn,
+  .remove-service-btn,
+  .quick-service-btn,
+  .discount-btn,
+  .full-amount-btn {
+    display: none !important;
+    visibility: hidden !important;
+  }
+
+  /* Show print-only elements */
+  .print-only {
+    display: block !important;
+    visibility: visible !important;
+  }
+
+  /* Container adjustments */
+  .bill-maker-container {
+    background: white !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  .bill-maker-wrapper {
+    max-width: none !important;
+    margin: 0 !important;
+  }
+
+  .bill-content {
+    background: white !important;
+    box-shadow: none !important;
+    border-radius: 0 !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    min-height: auto !important;
+    page-break-inside: auto;
+  }
+
+  /* Header styles for print */
+  .bill-header {
+    border-bottom: 2px solid #000 !important;
+    padding-bottom: 15px !important;
+    margin-bottom: 20px !important;
+    page-break-inside: avoid;
+  }
+
+  .workshop-name {
+    font-size: 28px !important;
+    font-weight: bold !important;
+    color: #000 !important;
+  }
+
+  .workshop-subtitle {
+    font-size: 18px !important;
+    color: #333 !important;
+    font-style: italic;
+  }
+
+  .workshop-logo {
+    max-width: 80px !important;
+    max-height: 80px !important;
+    border: 1px solid #ccc !important;
+  }
+
+  .bill-info {
+    background: none !important;
+    border: 1px solid #000 !important;
+    padding: 15px !important;
+  }
+
+  .bill-number h2 {
+    font-size: 20px !important;
+    color: #000 !important;
+  }
+
+  /* Customer section for print */
+  .customer-section {
+    background: none !important;
+    border: none !important;
+    border-left: 3px solid #000 !important;
+    padding: 15px !important;
+    margin-bottom: 20px !important;
+    page-break-inside: avoid;
+  }
+
+  .customer-section h3 {
+    font-size: 18px !important;
+    color: #000 !important;
+    margin-bottom: 15px !important;
+  }
+
+  .customer-summary {
+    background: none !important;
+    border: 1px solid #000 !important;
+    padding: 10px !important;
+    margin-top: 15px !important;
+  }
+
+  /* Form elements for print */
+  .form-grid {
+    display: block !important;
+  }
+
+  .form-group {
+    margin-bottom: 10px !important;
+  }
+
+  .form-group label {
+    font-weight: bold !important;
+    color: #000 !important;
+    display: inline !important;
+    margin-right: 10px !important;
+  }
+
+  .form-group input,
+  .form-group select {
+    display: none !important;
+  }
+
+  /* Show readonly values in print */
+  .readonly-text,
+  .readonly-amount,
+  .readonly-payment-method {
+    display: inline !important;
+    font-weight: normal !important;
+    color: #000 !important;
+  }
+
+  /* Services table for print */
+  .services-section {
+    margin-bottom: 25px !important;
+    page-break-inside: avoid;
+  }
+
+  .services-section h3 {
+    font-size: 18px !important;
+    color: #000 !important;
+    margin-bottom: 15px !important;
+  }
+
+  .services-table-container {
+    overflow: visible !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+  }
+
+  .services-table {
+    width: 100% !important;
+    border-collapse: collapse !important;
+    border: 2px solid #000 !important;
+    background: white !important;
+    min-width: auto !important;
+    page-break-inside: auto;
+  }
+
+  .services-table th {
+    background: #f0f0f0 !important;
+    color: #000 !important;
+    padding: 8px !important;
+    text-align: center !important;
+    font-weight: bold !important;
+    border: 1px solid #000 !important;
+    font-size: 14px !important;
+  }
+
+  .services-table td {
+    padding: 8px !important;
+    border: 1px solid #000 !important;
+    vertical-align: middle !important;
+    text-align: center !important;
+  }
+
+  .services-table .service-name-cell {
+    text-align: left !important;
+  }
+
+  .services-table .amount-cell,
+  .services-table .rate-cell {
+    text-align: right !important;
+  }
+
+  /* Hide input elements in table */
+  .service-name-input,
+  .quantity-input,
+  .rate-input {
+    display: none !important;
+  }
+
+  /* Subtotal row */
+  .subtotal-row {
+    background: #e0e0e0 !important;
+    font-weight: bold !important;
+  }
+
+  .subtotal-row td {
+    border-top: 2px solid #000 !important;
+    font-weight: bold !important;
+  }
+
+  /* Calculations section for print */
+  .calculations-section {
+    background: none !important;
+    border: none !important;
+    border-left: 3px solid #000 !important;
+    padding: 15px !important;
+    margin-bottom: 25px !important;
+    page-break-inside: avoid;
+  }
+
+  .calculations-section h3 {
+    font-size: 18px !important;
+    color: #000 !important;
+    margin-bottom: 15px !important;
+  }
+
+  .calculations-container {
+    display: block !important;
+  }
+
+  .calculation-inputs {
+    display: none !important; /* Hide input controls */
+  }
+
+  /* Calculation breakdown table */
+  .calculation-breakdown {
+    display: block !important;
+    margin-top: 15px !important;
+  }
+
+  .breakdown-table {
+    width: 100% !important;
+    max-width: 400px !important;
+    margin-left: auto !important;
+    border-collapse: collapse !important;
+    border: 1px solid #000 !important;
+  }
+
+  .breakdown-table td {
+    padding: 8px 12px !important;
+    border-bottom: 1px solid #ccc !important;
+  }
+
+  .breakdown-table .taxable-row td,
+  .breakdown-table .grand-total-row td {
+    border-top: 2px solid #000 !important;
+    font-weight: bold !important;
+  }
+
+  .breakdown-table .grand-total-row td {
+    background: #f0f0f0 !important;
+    font-size: 16px !important;
+  }
+
+  .breakdown-table .discount {
+    color: #666 !important;
+  }
+
+  /* Summary card adjustments */
+  .calculation-summary .summary-card {
+    border: 1px solid #000 !important;
+    background: white !important;
+    padding: 15px !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+  }
+
+  .summary-row.grand-total {
+    background: #f0f0f0 !important;
+    color: #000 !important;
+    border: 2px solid #000 !important;
+    margin: 10px -15px -15px !important;
+    padding: 15px !important;
+  }
+
+  /* Payment section for print */
+  .payment-section {
+    background: none !important;
+    border: none !important;
+    border-left: 3px solid #000 !important;
+    padding: 15px !important;
+    margin-bottom: 25px !important;
+    page-break-inside: avoid;
+  }
+
+  .payment-section h3 {
+    font-size: 18px !important;
+    color: #000 !important;
+    margin-bottom: 15px !important;
+  }
+
+  .payment-container {
+    display: block !important;
+  }
+
+  .payment-form {
+    display: none !important; /* Hide form controls */
+  }
+
+  /* Payment print summary */
+  .payment-print-summary {
+    display: block !important;
+    border: 1px solid #000 !important;
+    padding: 15px !important;
+    background: white !important;
+  }
+
+  .print-payment-info p {
+    margin: 5px 0 !important;
+    font-size: 14px !important;
+  }
+
+  /* Bill footer for print */
+  .bill-footer {
+    margin-top: 30px !important;
+    border-top: 2px solid #000 !important;
+    padding-top: 20px !important;
+    page-break-inside: avoid;
+  }
+
+  .signatures-section {
+    display: flex !important;
+    justify-content: space-between !important;
+    margin-bottom: 20px !important;
+    padding: 0 20px !important;
+  }
+
+  .customer-signature,
+  .workshop-signature {
+    text-align: center !important;
+    width: 200px !important;
+  }
+
+  .signature-line {
+    width: 150px !important;
+    height: 1px !important;
+    background: #000 !important;
+    margin: 30px auto 5px !important;
+  }
+
+  .footer-note {
+    text-align: center !important;
+    margin-bottom: 15px !important;
+  }
+
+  .footer-note p {
+    font-size: 16px !important;
+    font-weight: bold !important;
+    color: #000 !important;
+  }
+
+  .bill-meta {
+    text-align: center !important;
+    font-size: 10px !important;
+    color: #666 !important;
+  }
+
+  /* Typography adjustments for print */
+  h1, h2, h3, h4, h5, h6 {
+    color: #000 !important;
+    page-break-after: avoid;
+  }
+
+  p, div, span {
+    color: #000 !important;
+  }
+
+  strong, b {
+    font-weight: bold !important;
+    color: #000 !important;
+  }
+
+  /* Currency and number formatting */
+  .amount,
+  .amount-display,
+  .readonly-amount {
+    font-weight: bold !important;
+    color: #000 !important;
+  }
+
+  /* Page breaks */
+  .page-break-before {
+    page-break-before: always !important;
+  }
+
+  .page-break-after {
+    page-break-after: always !important;
+  }
+
+  .no-break {
+    page-break-inside: avoid !important;
+  }
+
+  /* Avoid breaking these elements */
+  .bill-header,
+  .customer-section,
+  .services-section h3,
+  .calculations-section h3,
+  .payment-section h3,
+  .bill-footer,
+  .summary-card,
+  .signatures-section {
+    page-break-inside: avoid !important;
+  }
+
+  /* Table row breaks */
+  .services-table tr {
+    page-break-inside: avoid !important;
+  }
+
+  /* Remove margins from last elements to prevent blank pages */
+  .bill-content > *:last-child {
+    margin-bottom: 0 !important;
+  }
+
+  /* Ensure minimum spacing for readability */
+  section {
+    margin-bottom: 20px !important;
+  }
+
+  /* Clean up any remaining interactive elements */
+  [contenteditable="true"] {
+    contenteditable: false !important;
+  }
+
+  /* Link styling for print */
+  a {
+    color: #000 !important;
+    text-decoration: none !important;
+  }
+
+  /* Image optimization for print */
+  img {
+    max-width: 100% !important;
+    height: auto !important;
+  }
+
+  /* Remove any remaining shadows or effects */
+  .card,
+  .summary-card,
+  .bill-content,
+  .form-group,
+  .calculation-summary {
+    box-shadow: none !important;
+    border-radius: 0 !important;
+  }
+
+  /* Ensure proper text rendering */
+  * {
+    text-rendering: optimizeLegibility !important;
+  }
+
+  /* Final cleanup for any missed interactive elements */
+  input, textarea, select, button {
+    display: none !important;
+  }
+
+  /* Specific overrides for calculated values display */
+  .calculations-mobile-summary,
+  .payment-mobile-summary,
+  .services-mobile-summary {
+    display: none !important;
+  }
+
+  /* Make sure print-specific elements are visible */
+  .print-payment-info,
+  .customer-summary,
+  .calculation-breakdown {
+    display: block !important;
+    visibility: visible !important;
+  }
+}
+
+/* High contrast print mode for better readability */
+@media print and (prefers-contrast: high) {
+  .services-table,
+  .breakdown-table,
+  .summary-card,
+  .payment-print-summary {
+    border: 2px solid #000 !important;
+  }
+
+  .services-table th {
+    background: #000 !important;
+    color: white !important;
+  }
+
+  .subtotal-row,
+  .grand-total-row {
+    background: #000 !important;
+    color: white !important;
+  }
+}
+
+/* Monochrome print adjustments */
+@media print and (monochrome) {
+  * {
+    color: #000 !important;
+    background: white !important;
+  }
+
+  .services-table th,
+  .subtotal-row,
+  .grand-total-row {
+    background: #f0f0f0 !important;
+    color: #000 !important;
+  }
+}
